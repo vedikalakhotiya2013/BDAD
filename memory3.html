@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0d0c15;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(255, 0, 128, 0.25) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(0, 240, 255, 0.25) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(112, 0, 255, 0.3) 0px, transparent 50%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Layout Split Box */
+        .memory-layout {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        /* The Taped Polaroid Container */
+        .photo-wrapper {
+            position: relative;
+            flex-shrink: 0;
+            transform: rotate(-4deg); /* Slight negative tilt */
+        }
+
+        .polaroid {
+            background: #ffffff;
+            padding: 15px 15px 40px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 320px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            font-family: 'Courier New', Courier, monospace;
+            color: #222;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* Big, Clear Tape Effect Layered over the Photo */
+        .big-tape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            height: 40px;
+            width: 140px;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 10;
+            border-left: 3px dashed rgba(255,255,255,0.4);
+            border-right: 3px dashed rgba(255,255,255,0.4);
+        }
+
+        /* Message Box Beside Photo */
+        .message-content {
+            flex-grow: 1;
+        }
+
+        .message-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #00f0ff, #7000ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .message-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #d1d1eb;
+            margin-bottom: 30px;
+        }
+
+        /* Return Navigation Link */
+        .back-btn {
+            display: inline-block;
+            color: #00f0ff;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: monospace;
+            border: 1px solid #00f0ff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #00f0ff;
+            color: #0d0c15;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Responsive stack for mobile views */
+        @media (max-width: 768px) {
+            .memory-layout {
+                flex-direction: column;
+                padding: 30px 20px;
+                text-align: center;
+                gap: 40px;
+            }
+            .photo-wrapper {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="memory-layout">
+        
+        <!-- Taped Polaroid Side -->
+        <div class="photo-wrapper_">
+            <div class="big-tape"></div>
+            <div class="polaroid">
+                <!-- Keep the exact same image name here -->
+                <img src="dad-img3.png" alt="Quiet Wisdom. Always Listening.">
+                <div class="polaroid-caption">Dad A WishTree</div>
+            </div>
+        </div>
+
+        <!-- Emotion Message Side -->
+        <div class="message-content">
+            <h1>My WishTree</h1>
+            <p>
+                Dad, remember I wanted a cycle desperately and you bought it for me without even looking at time how late it was.
+                <br><br>
+                Thank you for fulfilling every such unwanted wish of mine, Just because your daughter wanted it.
+            </p>
+            <a href="gemini-code-1783446014846.html" class="back-btn"><- BACK TO COLLAGE</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

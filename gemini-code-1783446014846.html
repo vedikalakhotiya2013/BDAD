@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday DAD ❤️</title>
+    <style>
+        /* Base Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Scrapbook canvas feeling with a vibrant multi-color radial aura */
+            background-color: #0d0c15;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(255, 0, 128, 0.25) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(0, 240, 255, 0.25) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(112, 0, 255, 0.3) 0px, transparent 50%);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        /* Abstract Background Elements */
+        .tape-effect {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(2px);
+            height: 30px;
+            width: 120px;
+            transform: rotate(-15deg);
+            top: -15px;
+            left: 30%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* Scrapbook Container */
+        .scrapbook {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Hero / Reel Style Header */
+        header {
+            text-align: center;
+            margin: 80px 0 120px 0;
+            position: relative;
+        }
+
+        .title-glow {
+            font-size: clamp(3rem, 12vw, 6.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.85;
+            letter-spacing: -3px;
+            background: linear-gradient(to right, #ff007f, #7000ff, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-color: transparent;
+            -webkit-text-fill-color: transparent;
+            transform: skewY(-3deg);
+            margin-bottom: 20px;
+        }
+
+        .timestamp {
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            letter-spacing: 2px;
+            color: #00f0ff;
+        }
+
+        /* The Collage Stack */
+        .collage-container {
+            position: relative;
+            height: 1400px; /* Gives absolute items space to overlap vertically */
+            margin-top: 50px;
+        }
+
+        /* Polaroid / Photo Frame Item */
+        .photo-frame {
+            position: absolute;
+            background: #ffffff;
+            padding: 15px 15px 45px 15px; /* Thicker bottom margin like a real polaroid */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            max-width: 340px;
+            width: 85%;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: #e0e0e0;
+        }
+
+        /* Hand-written / Emotion caption below the photo inside frame */
+        .photo-caption {
+            font-family: 'Courier New', Courier, monospace;
+            color: #222;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* Scattered Abstract Emotion Text Blocks */
+        .emotion-blast {
+            position: absolute;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-weight: 800;
+            opacity: 0.15;
+            text-transform: uppercase;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        /* POSITIONING THE COLLAGE PIECES (Asymmetric & Overlapping) */
+        .item-1 {
+            top: 0;
+            left: 5%;
+            transform: rotate(-6deg);
+            z-index: 5;
+        }
+        .blast-1 { top: 80px; right: 5%; color: #ff007f; transform: rotate(5deg); opacity: 0.3; }
+
+        .item-2 {
+            top: 220px;
+            right: 5%;
+            transform: rotate(8deg);
+            z-index: 4;
+        }
+        .item-2 .tape-effect { left: 40%; transform: rotate(25deg); }
+
+        .item-3 {
+            top: 540px;
+            left: 12%;
+            transform: rotate(-4deg);
+            z-index: 6;
+        }
+        .blast-2 { top: 620px; right: -10%; color: #00f0ff; transform: rotate(-15deg); font-size: 4rem; opacity: 0.2; }
+
+        .item-4 {
+            top: 780px;
+            right: 8%;
+            transform: rotate(-9deg);
+            z-index: 3;
+        }
+
+        .item-5 {
+            top: 1050px;
+            left: 8%;
+            transform: rotate(5deg);
+            z-index: 7;
+        }
+
+        /* Hover interactions to mimic moving pieces of a puzzle */
+        .photo-frame:hover {
+            z-index: 20;
+            transform: scale(1.08) rotate(0deg) !important;
+            box-shadow: 0 30px 70px rgba(255, 0, 128, 0.3);
+        }
+
+        /* The Deep Emotional Note / Neon Paper Piece */
+        .ripped-note {
+            background: linear-gradient(135deg, #1b1833, #110e24);
+            border-left: 5px solid #ff007f;
+            border-right: 5px solid #00f0ff;
+            padding: 40px;
+            margin-top: 100px;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .ripped-note h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+        }
+
+        .ripped-note p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #d1d1eb;
+        }
+
+        /* Responsive Fixes for Small Screens */
+        @media (max-width: 768px) {
+            .collage-container {
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 60px;
+            }
+            .photo-frame {
+                position: relative !important;
+                top: auto !important;
+                left: auto !important;
+                right: auto !important;
+                transform: rotate(0deg) !important;
+                width: 100%;
+            }
+            .emotion-blast {
+                display: none; /* Hide huge background text on mobile to avoid layout breaking */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scrapbook">
+        
+        <!-- Reel Header -->
+        <header>
+            <div class="timestamp">// CHAPTER. DAD //</div>
+            <h1 class="title-glow">MY HERO.<br>MY WHOLE WORLD.</h1>
+        </header>
+
+        <!-- The Abstract Collage Layout -->
+        <div class="collage-container">
+
+            <!-- Background Aesthetic Text Clutter -->
+            <div class="emotion-blast blast-1">THE STRONGEST ANCHOR</div>
+            <div class="emotion-blast blast-2">UNCONDITIONAL // ALWAYS</div>
+
+            <!-- Polaroid 1 -->
+             <a href="memory1.html" style="text-decoration: none; color: inherit;">
+            <div class="photo-frame item-1">
+                <div class="tape-effect"></div>
+                <img src="dad-img1.jpeg" alt="Memory One">
+                <div class="photo-caption">Big Family Supporter 🌟</div>
+            </div>
+            </a>
+
+            <!-- Polaroid 2 -->
+             <a href="memory2.html" style="text-decoration: none; color: inherit;">
+            <div class="photo-frame item-2">
+                <div class="tape-effect"></div>
+                <img src="dad-img2.jpeg" alt="Memory Two">
+                <div class="photo-caption">That Signature Smile Lasts ✨</div>
+            </div>
+            </a>
+
+            <!-- Polaroid 3 -->
+             <a href="memory3.html" style="text-decoration: none; color: inherit;">
+            <div class="photo-frame item-3">
+                <div class="tape-effect"></div>
+                <img src="dad-img3.png" alt="Memory Three">
+                <div class="photo-caption">Dad A WishTree</div>
+            </div>
+            </a>
+
+            <!-- Polaroid 4 -->
+             <a href="memory4.html" style="text-decoration: none; color: inherit;">
+            <div class="photo-frame item-4">
+                <div class="tape-effect"></div>
+                <img src="dad-img4.jpeg" alt="Memory Four">
+                <div class="photo-caption">My Biggest Inspiration 🤍</div>
+            </div>
+            </a>
+
+            <!-- Polaroid 5 -->
+             <a href="memory5.html" style="text-decoration: none; color: inherit;">
+            <div class="photo-frame item-5">
+                <div class="tape-effect"></div>
+                <img src="dad-img5.jpeg" alt="Memory Five">
+                <div class="photo-caption">Celebrating YOU Today 🎉</div>
+            </div>
+            </a>
+
+        </div>
+
+        <!-- The Emotional Narrative (Letter) -->
+        <section class="ripped-note">
+            <h2>To The Man Who Gave Me Everything,</h2>
+            <p>
+                Dad, words can feel incredibly small when trying to explain the depth of my love and respect for you. This page is just a glimpse of the millions of moments, lessons, and silent sacrifices you've made to build my world. 
+                <br><br>
+                Thank you for the endless patience, the safety of your advice, and for being the compass I turn to whenever I lose my way. You have shown me what true strength looks like, wrapped completely in kindness.
+                <br><br>
+                Happy Birthday to the greatest man in my life. I am so deeply proud to be your child.
+                <br><br>
+                <strong>Forever Grateful, Your Lovely Daughter</strong>
+            </p>
+        </section>
+
+    </div>
+
+</body>
+</html>
